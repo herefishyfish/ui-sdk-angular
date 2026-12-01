@@ -1,4 +1,4 @@
-# Meridian (`ui-sdk-angular`)
+# ui-sdk-angular
 
 One Nx monorepo (Angular 22, Vite 8, Nx 23) for an **HTML-first** NativeScript Angular architecture powered by the official [UI SDK](https://ui-sdk.dev) npm packages (`@ui-sdk/core` + `@ui-sdk/angular`) that runs on the web, iOS and Android. Web and native stay separate at the top; shared HTML/features sit underneath.
 
