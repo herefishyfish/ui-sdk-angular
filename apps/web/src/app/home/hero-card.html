@@ -1,0 +1,18 @@
+<section uiCard class="w-full max-w-sm">
+  <div uiCardHeader>
+    <div uiCardTitle>Weekly report</div>
+    <p uiCardDescription>Revenue is up 12% on last week</p>
+  </div>
+  <div uiCardContent class="flex items-center gap-3">
+    <button uiSwitch #alerts="uiSwitch" aria-label="Alerts">
+      <span uiSwitchThumb></span>
+    </button>
+    <span class="text-sm">
+      Alerts {{ alerts.state().checked ? 'on' : 'off' }}
+    </span>
+  </div>
+  <div uiCardFooter class="flex gap-2">
+    <button uiButton>Open report</button>
+    <button uiButton variant="outline">Share</button>
+  </div>
+</section>

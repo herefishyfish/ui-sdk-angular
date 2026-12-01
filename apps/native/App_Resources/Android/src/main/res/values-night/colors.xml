@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ns_primary">#0d111d</color>
+    <color name="ns_primaryDark">#080b14</color>
+    <color name="ns_accent">#829cff</color>
+    <color name="ns_background">#0d111d</color>
+    <color name="ns_brand_primary">#829cff</color>
+    <color name="ns_secondary_container">#25325c</color>
+    <color name="ns_surface_container">#141a2b</color>
+    <color name="ns_foreground">#eef2ff</color>
+    <color name="ns_muted_foreground">#9aa7c7</color>
+    <color name="meridian_primary">#829cff</color>
+    <color name="meridian_arc">#dce4ff</color>
+    <color name="meridian_spark">#ff8b60</color>
+</resources>

@@ -1,0 +1,18 @@
+{
+  "name": "ui",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/ui",
+  "projectType": "library",
+  "tags": ["scope:ui"],
+  "targets": {
+    "test": {
+      "executor": "@nx/vitest:test",
+      "outputs": ["{options.reportsDirectory}"],
+      "options": { "reportsDirectory": "coverage/packages/ui" }
+    },
+    "typecheck": {
+      "command": "tsc -p tsconfig.lib.json --noEmit",
+      "options": { "cwd": "packages/ui" }
+    }
+  }
+}

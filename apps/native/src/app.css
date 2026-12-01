@@ -1,0 +1,352 @@
+﻿@import 'tailwindcss';
+@import '../../../packages/ui/styles/ui-preset.css';
+@import '../../../packages/ui/styles/ui-theme.css';
+/* Shared Meridian cobalt/alabaster tokens (plain hex). NativeScript stamps .ns-light / .ns-dark on the root view. */
+@import '../../../packages/ui/styles/tokens.css';
+@import '../../../packages/ui/native/native-overrides.css';
+@import '@ui-sdk-angular/analog-native/markdown.css';
+@import '../../../packages/shared/src/lib/examples/examples.css';
+
+/* Tailwind only scans the app by default; the shared HTML and UI components carry classes too. */
+@source '../../../packages/shared/src';
+@source '../../../packages/analog-native/src';
+@source '../../../packages/ui/src';
+@source '../../../packages/ui/native';
+/* The docs' live demos are templates in Markdown; without this, classes only they use (bg-primary on a div,
+   grid-cols-[80px_1fr], w-[90px]) are never generated. */
+@source '../../../packages/shared/content';
+
+/* NativeScript stamps ns-dark on the root view instead of the web's .dark. */
+@custom-variant dark (&:is(.ns-dark *));
+
+/* NativeScript drops media queries, so motion-safe: animations (spinner, skeleton) would never run. */
+@custom-variant motion-safe (&);
+
+:root {
+  --font-sans: sans-serif;
+  --font-mono: monospace;
+  --surface: var(--card);
+  --surface-foreground: var(--foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+}
+
+.lucide {
+  font-family: lucide;
+}
+
+/* Page chrome */
+Page,
+ActionBar {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+ActionBar {
+  background-color: var(--card);
+}
+
+/* Fill the page. A content-sized tab shell clips the Guide list and nothing can scroll it. */
+.main-tabs,
+.demo-code-tabs {
+  height: 100%;
+}
+
+/*
+ * `<scroll>` content-sizes, so the page or tab clips everything below the fold and nothing scrolls.
+ * Fill the parent. `min-height: 0` lets it shrink below its content when that parent is a column.
+ */
+Scroll {
+  height: 100%;
+  flex-grow: 1;
+  min-height: 0;
+}
+
+guide-list,
+ui-demo-body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Plain-HTML pages from the analog-native demo, now on theme tokens. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 12;
+  padding: 16;
+}
+
+nav {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16;
+}
+
+a {
+  color: var(--primary);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 4;
+  padding: 12;
+  border-radius: 8;
+  background-color: var(--card);
+  color: var(--card-foreground);
+}
+
+.muted {
+  color: var(--muted-foreground);
+}
+
+.tabs {
+  padding: 12 16;
+  background-color: var(--secondary);
+}
+
+.page h1,
+.page h2,
+.page p {
+  margin: 0;
+}
+
+/* Markdown (analog-native) on theme tokens instead of its GitHub-ish defaults (light and dark share one rule). */
+.markdown,
+.ns-dark .markdown {
+  color: var(--foreground);
+}
+
+.markdown a,
+.ns-dark .markdown a {
+  color: var(--primary);
+}
+
+.markdown h2,
+.ns-dark .markdown h2 {
+  border-bottom-color: var(--border);
+}
+
+.markdown h6,
+.ns-dark .markdown h6 {
+  color: var(--muted-foreground);
+}
+
+.markdown code,
+.ns-dark .markdown code {
+  background-color: var(--muted);
+}
+
+.markdown .md-code,
+.ns-dark .markdown .md-code {
+  background-color: var(--card);
+}
+
+.markdown pre code,
+.markdown .md-pre code,
+.ns-dark .markdown pre code,
+.ns-dark .markdown .md-pre code {
+  background-color: transparent;
+}
+
+.markdown .md-blockquote,
+.ns-dark .markdown .md-blockquote {
+  color: var(--muted-foreground); background-color: var(--card); border-left: 4 solid var(--border);
+}
+
+/* Callouts on the Meridian theme: note follows --primary, as the web docs' --callout-note does. */
+.markdown .md-callout-note { border-color: #27695f; background-color: rgba(39, 105, 95, 0.1); }
+.markdown .md-callout-note .md-callout-title { color: #27695f; }
+.markdown .md-callout-tip { border-color: #2f8a52; background-color: rgba(47, 138, 82, 0.1); }
+.markdown .md-callout-tip .md-callout-title { color: #2f8a52; }
+.markdown .md-callout-warning { border-color: #a86f0e; background-color: rgba(201, 138, 27, 0.12); }
+.markdown .md-callout-warning .md-callout-title { color: #a86f0e; }
+.ns-dark .markdown .md-callout-note { border-color: #5ea396; background-color: rgba(94, 163, 150, 0.15); }
+.ns-dark .markdown .md-callout-note .md-callout-title { color: #5ea396; }
+.ns-dark .markdown .md-callout-tip { border-color: #5cc184; background-color: rgba(92, 193, 132, 0.15); }
+.ns-dark .markdown .md-callout-tip .md-callout-title { color: #5cc184; }
+.ns-dark .markdown .md-callout-warning { border-color: #e0a640; background-color: rgba(224, 166, 64, 0.15); }
+.ns-dark .markdown .md-callout-warning .md-callout-title { color: #e0a640; }
+
+.markdown hr,
+.ns-dark .markdown hr {
+  background-color: var(--border);
+}
+
+.markdown .md-table,
+.ns-dark .markdown .md-table {
+  border-color: var(--border);
+}
+
+.markdown .md-th,
+.ns-dark .markdown .md-th {
+  background-color: var(--muted); color: var(--foreground);
+}
+
+.markdown .md-td,
+.ns-dark .markdown .md-td {
+  border-color: var(--border);
+}
+
+.markdown .md-th,
+.ns-dark .markdown .md-th {
+  border-color: var(--border);
+}
+
+/* Live docs demos (ns-live-demo, apps/native/src/app/markdown/live-demo.ts) on theme tokens.
+   Plain MasonKit elements: the material Tabs ViewPager does not render inside the markdown scroll container. */
+.live-demo {
+  display: flex;
+  flex-direction: column;
+  margin: 12 0;
+  border-width: 1;
+  border-color: var(--border);
+  border-radius: 8;
+  background-color: var(--card);
+}
+
+.live-demo-tabs {
+  display: flex;
+  flex-direction: row;
+  gap: 4;
+  padding: 4 8 0 8;
+  background-color: var(--muted);
+  border-bottom-width: 1;
+  border-bottom-color: var(--border);
+}
+
+.live-demo-tab {
+  padding: 6 12;
+  color: var(--muted-foreground);
+  font-size: 13;
+  font-weight: 600;
+  background-color: transparent;
+}
+
+.live-demo-tab-active {
+  color: var(--foreground);
+  background-color: var(--card);
+  border-radius: 6 6 0 0;
+}
+
+/* The inactive pane stays mounted (the preview keeps its state) but takes no space. */
+.live-demo-pane-hidden {
+  display: none;
+}
+
+.live-demo-preview {
+  padding: 16;
+}
+
+.live-demo pre,
+.live-demo .md-pre {
+  margin: 0;
+  padding: 12 16;
+}
+
+/*
+ * Code token colors on theme tokens, the web docs' mapping (apps/web/src/styles.css). Runs are flat
+ * spans carrying their outer types too (`token tag attr-value punctuation`), so punctuation and
+ * comments come last to win as the web's innermost span does.
+ */
+.md-code .token.tag,
+.md-code .token.keyword,
+.ns-dark .md-code .token.tag,
+.ns-dark .md-code .token.keyword {
+  color: var(--primary);
+}
+
+.md-code .token.attr-name {
+  color: var(--chart-5);
+}
+
+.md-code .token.attr-value,
+.md-code .token.string {
+  color: var(--chart-2);
+}
+
+.ns-dark .md-code .token.attr-name {
+  color: var(--chart-3);
+}
+
+.ns-dark .md-code .token.attr-value,
+.ns-dark .md-code .token.string {
+  color: var(--chart-4);
+}
+
+.md-code .token.comment,
+.md-code .token.punctuation,
+.ns-dark .md-code .token.comment,
+.ns-dark .md-code .token.punctuation {
+  color: var(--muted-foreground);
+}
+
+.md-code .token.comment {
+  font-style: italic;
+}
+
+
+/* Native tabs (@nativescript-community/ui-bottom-navigation, ui-tabs) on theme tokens. */
+TabStrip {
+  background-color: var(--card);
+  selected-item-color: var(--primary);
+  un-selected-item-color: var(--muted-foreground);
+  highlight-color: var(--primary);
+}
+
+TabStripItem Label {
+  font-size: 14;
+  font-weight: 600;
+}
+
+Tabs,
+BottomNavigation {
+  background-color: var(--background);
+}
+
+/* Code and Styles tabs (demo-code-tabs): lines keep their breaks and the box scrolls sideways. */
+.source-code {
+  overflow-x: auto;
+  background-color: var(--card);
+}
+
+.source-code pre,
+.source-code .md-pre {
+  margin: 0;
+  padding: 16;
+  font-family: monospace;
+  font-size: 12;
+  color: var(--foreground);
+}
+
+.source-code code {
+  white-space: pre;
+}
+
+.tab-icon {
+  width: 24;
+  height: 24;
+  color: var(--primary);
+  font-size: 22;
+}
+
+.md-pad {
+  padding: 16;
+}
+
+/* MasonKit's default sheet gives <strong> font-weight: bolder, which NativeScript core rejects. */
+strong,
+b {
+  font-weight: bold;
+}
+
+/* Native-only gallery tile (pages/examples/overlays.page.ts). Shared tiles are styled in packages/shared examples.css. */
+.example-tile-overlays {
+  background: linear-gradient(135deg, #1f6f66, #3fa796);
+}

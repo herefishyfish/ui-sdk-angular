@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Meridian</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Meridian: HTML-first Angular and UI SDK for web and native." />
+    <meta name="theme-color" content="#f6f7fb" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%232b44d8%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%277%27 stroke=%27%23ffffff%27 stroke-width=%271.75%27/%3E%3Cellipse cx=%2712%27 cy=%2712%27 rx=%273.4%27 ry=%277%27 stroke=%27%23dce4ff%27 stroke-width=%271.4%27/%3E%3Cline x1=%275%27 y1=%2712%27 x2=%2719%27 y2=%2712%27 stroke=%27%23ffffff%27 stroke-width=%271.6%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%272%27 fill=%27%23e05a2b%27 stroke=%27%23ffffff%27 stroke-width=%270.9%27/%3E%3C/svg%3E" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('meridian-theme');
+          var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-background text-foreground">
+    <app-root></app-root>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

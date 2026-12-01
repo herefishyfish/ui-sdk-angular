@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "experimentalDecorators": true,
+    "skipLibCheck": true,
+    "noImplicitOverride": true,
+    "lib": [
+      "ESNext",
+      "dom"
+    ],
+    "paths": {
+      "@ui-sdk-angular/analog-native": [
+        "./packages/analog-native/src/index.ts"
+      ],
+      "@ui-sdk-angular/analog-native/vite": [
+        "./packages/analog-native/vite/src/index.ts"
+      ],
+      "@ui-sdk-angular/web-polyfills": [
+        "./packages/web-polyfills/src/index.ts"
+      ],
+      "@ui-sdk-angular/shared": [
+        "./packages/shared/src/index.ts"
+      ],
+      "@ui-sdk-angular/ui": [
+        "./packages/ui/src/index.ts"
+      ],
+      "@ui-sdk-angular/ui/*": [
+        "./packages/ui/*"
+      ]
+    }
+  }
+}

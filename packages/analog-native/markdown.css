@@ -1,0 +1,175 @@
+/*
+ * Default styles for <analog-markdown>. Import this before your own rules and
+ * override any selector; lengths are unitless (dip), since px means physical pixels.
+ */
+.markdown {
+  display: flex;
+  flex-direction: column;
+  gap: 12;
+  color: #1f2328;
+  font-size: 16;
+}
+
+/* Block spacing comes from the container gap, so reset MasonKit's user-agent margins. */
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6,
+.markdown p,
+.markdown pre { margin: 0; }
+
+.markdown h1 { font-size: 30; font-weight: bold; }
+.markdown h2 { font-size: 24; font-weight: bold; padding-bottom: 4; border-bottom-width: 1; border-bottom-style: solid; border-bottom-color: #d1d9e0; }
+.markdown h3 { font-size: 20; font-weight: bold; }
+.markdown h4 { font-size: 18; font-weight: bold; }
+.markdown h5 { font-size: 16; font-weight: bold; }
+.markdown h6 { font-size: 14; font-weight: bold; color: #59636e; }
+
+.markdown p,
+.markdown li { line-height: 1.5; }
+
+.markdown ul,
+.markdown ol { margin: 0; padding-left: 8; list-style-type: none; }
+
+/* The component draws each marker as a `span.md-marker`: an app may back `li` with a block element that draws
+   none (UI SDK's native layer does), and a MasonKit `li` would draw a second one, hence list-style-type: none. */
+.markdown li { display: flex; flex-direction: row; }
+.markdown .md-marker { width: 16; flex-shrink: 0; }
+.markdown ol .md-marker { width: 24; }
+.markdown .md-li-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+
+.markdown a { color: #0969da; text-decoration: underline; }
+
+/* inline-block: MasonKit sits a padded inline box on its text's baseline only when it is inline-block. */
+.markdown code {
+  display: inline-block;
+  font-family: monospace;
+  font-size: 14;
+  background-color: #eff1f3;
+  border-radius: 4;
+  padding: 1 4;
+}
+
+/* A code block is `div.md-code > div.md-pre`, one `div.md-code-line > code` per line: the box scrolls sideways and lines keep their breaks, as on the web. */
+.markdown .md-code {
+  overflow-x: auto;
+  background-color: #f6f8fa;
+  border-radius: 6;
+}
+
+.markdown pre,
+.markdown .md-pre {
+  font-family: monospace;
+  padding: 12;
+}
+
+.markdown pre code,
+.markdown .md-pre code { display: inline; background-color: transparent; padding: 0; white-space: pre; }
+
+/* Links read as text in a sentence, even where an app backs `a` with a block element. */
+.markdown a { display: inline-block; }
+
+/* Quotes and callouts are block containers (div, aside), so their paragraphs keep inline code and links. */
+.markdown .md-blockquote {
+  display: flex;
+  flex-direction: column;
+  gap: 8;
+  padding: 4 12;
+  color: #59636e;
+  border-left: 4 solid #d1d9e0;
+  background-color: #f6f8fa;
+}
+
+/* GitHub-style alerts (> [!NOTE], [!TIP], [!WARNING]), styled like the web docs' callouts. */
+.markdown .md-callout {
+  display: flex;
+  flex-direction: column;
+  gap: 6;
+  padding: 12 16;
+  border-width: 1;
+  border-left-width: 4;
+  border-radius: 6;
+}
+
+.markdown .md-callout-title { font-size: 12; font-weight: bold; text-transform: uppercase; letter-spacing: 0.06; }
+.markdown .md-callout-note { border-color: #0969da; background-color: rgba(9, 105, 218, 0.08); }
+.markdown .md-callout-note .md-callout-title { color: #0969da; }
+.markdown .md-callout-tip { border-color: #1a7f37; background-color: rgba(26, 127, 55, 0.08); }
+.markdown .md-callout-tip .md-callout-title { color: #1a7f37; }
+.markdown .md-callout-warning { border-color: #9a6700; background-color: rgba(154, 103, 0, 0.1); }
+.markdown .md-callout-warning .md-callout-title { color: #9a6700; }
+
+.markdown hr { margin: 8 0; height: 1; border-width: 0; background-color: #d1d9e0; }
+
+.markdown img { width: 100%; height: 180; object-fit: cover; border-radius: 6; }
+
+/* Like a code block, a table wider than the screen scrolls sideways. */
+.markdown .md-table-scroll { overflow-x: auto; }
+
+.markdown .md-table {
+  display: grid;
+  border-width: 1;
+  border-style: solid;
+  border-color: #d1d9e0;
+}
+
+.markdown .md-th,
+.markdown .md-td {
+  padding: 6 10;
+  border-width: 0.5;
+  border-style: solid;
+  border-color: #d1d9e0;
+}
+
+.markdown .md-th { font-weight: bold; background-color: #f6f8fa; }
+
+.markdown-route .markdown { padding: 16; }
+
+.ns-dark .markdown { color: #e6edf3; }
+.ns-dark .markdown h2 { border-bottom-color: #30363d; }
+.ns-dark .markdown h6,
+.ns-dark .markdown .md-blockquote { color: #8b949e; }
+.ns-dark .markdown a { color: #4493f8; }
+.ns-dark .markdown code,
+.ns-dark .markdown .md-code,
+.ns-dark .markdown .md-blockquote,
+.ns-dark .markdown .md-th { background-color: #161b22; }
+.ns-dark .markdown pre code,
+.ns-dark .markdown .md-pre code { background-color: transparent; }
+.ns-dark .markdown .md-blockquote { border-left: 4 solid #30363d; }
+.ns-dark .markdown .md-callout-note { border-color: #4493f8; background-color: rgba(68, 147, 248, 0.15); }
+.ns-dark .markdown .md-callout-note .md-callout-title { color: #4493f8; }
+.ns-dark .markdown .md-callout-tip { border-color: #3fb950; background-color: rgba(63, 185, 80, 0.15); }
+.ns-dark .markdown .md-callout-tip .md-callout-title { color: #3fb950; }
+.ns-dark .markdown .md-callout-warning { border-color: #d29922; background-color: rgba(210, 153, 34, 0.15); }
+.ns-dark .markdown .md-callout-warning .md-callout-title { color: #d29922; }
+.ns-dark .markdown hr { background-color: #30363d; }
+.ns-dark .markdown .md-table,
+.ns-dark .markdown .md-th,
+.ns-dark .markdown .md-td { border-color: #30363d; }
+
+/*
+ * Syntax highlighting (<analog-code>, also outside .markdown): Prism's token classes, as the web
+ * docs use them. Every run is its own span, and MasonKit collapses a text container's leading and
+ * trailing spaces unless the span itself keeps them.
+ */
+.md-code code,
+.md-code code span { white-space: pre; }
+
+.md-code .token.tag { color: #116329; }
+.md-code .token.keyword { color: #cf222e; }
+.md-code .token.attr-name { color: #0550ae; }
+.md-code .token.attr-value,
+.md-code .token.string { color: #0a3069; }
+.md-code .token.comment { color: #59636e; font-style: italic; }
+.md-code .token.punctuation { color: #59636e; }
+
+.ns-dark .md-code .token.tag { color: #7ee787; }
+.ns-dark .md-code .token.keyword { color: #ff7b72; }
+.ns-dark .md-code .token.attr-name { color: #79c0ff; }
+.ns-dark .md-code .token.attr-value,
+.ns-dark .md-code .token.string { color: #a5d6ff; }
+.ns-dark .md-code .token.comment,
+.ns-dark .md-code .token.punctuation { color: #8b949e; }

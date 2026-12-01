@@ -1,0 +1,18 @@
+@layer ui-sdk;
+@import 'tailwindcss';
+@import '@ui-sdk/core/web.css';
+@import './ui-preset.css';
+@import './tokens.css';
+@import './ui-theme.css';
+@import './ns-polyfill.css';
+@source '../src';
+
+/* Keep ng-icon's host display inside CSS layers so Tailwind display utilities work on <ng-icon>. */
+:root ng-icon {
+  display: revert-layer;
+}
+@layer base {
+  ng-icon {
+    display: inline-block;
+  }
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<resources>
+    <!-- The default color of the ActionBar -->
+    <color name="ns_primary">#f6f7fb</color>
+
+    <!-- (API21+) The color of the status bar and contextual app bars. -->
+    <color name="ns_primaryDark">#162368</color>
+
+    <!-- The color of UI controls such as check boxes, radio buttons, and edit text boxes. -->
+    <color name="ns_accent">#2b44d8</color>
+
+    <!-- The background token from packages/ui/styles/tokens.css: window and splash behind every page. -->
+    <color name="ns_background">#f6f7fb</color>
+
+    <!-- Material 3 roles on the Meridian theme tokens (packages/ui/styles/tokens.css). -->
+    <color name="ns_brand_primary">#2b44d8</color>
+    <color name="ns_secondary_container">#dce4ff</color>
+    <color name="ns_surface_container">#ffffff</color>
+    <!-- foreground and muted-foreground, for dialog text. -->
+    <color name="ns_foreground">#111827</color>
+    <color name="ns_muted_foreground">#475569</color>
+
+    <!-- The Meridian mark on the splash screen (drawable/logo.xml). -->
+    <color name="meridian_primary">#2b44d8</color>
+    <color name="meridian_arc">#162368</color>
+    <color name="meridian_spark">#e05a2b</color>
+</resources>

@@ -1,0 +1,181 @@
+@import '../../../packages/ui/styles/index.css';
+/* The shared example screens on the home page. Every rule is scoped under .example-<slug> or .example-tile-*. */
+@import '../../../packages/shared/src/lib/examples/examples.css';
+@source '../../../packages/shared/src';
+@source '../../../packages/web-polyfills/src';
+@source '.';
+@source '../../../packages/shared/content';
+
+@layer base {
+  * { border-color: var(--border); }
+  html { scroll-behavior: smooth; }
+  /* Visible keyboard focus for plain links and buttons. UI SDK components bring their own ring. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root { --callout-note: var(--primary); --callout-tip: oklch(0.62 0.14 150); --callout-warning: oklch(0.72 0.15 75); }
+
+/* Prose rules skip live demos (.docs-demo-preview), which show components as an app would, without the docs' list,
+   link, heading and table styling. */
+.docs-prose { color: var(--foreground); line-height: 1.75; font-size: 1rem; }
+.docs-prose h1:not(.docs-demo-preview *) { font-size: 2.25rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 1.25rem; }
+.docs-prose h2:not(.docs-demo-preview *) { font-size: 1.5rem; line-height: 1.3; font-weight: 600; margin: 2.75rem 0 0.9rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+.docs-prose h3:not(.docs-demo-preview *) { font-size: 1.15rem; line-height: 1.4; font-weight: 600; margin: 1.9rem 0 0.6rem; }
+.docs-prose h1 + p:not(.docs-demo-preview *) { font-size: 1.1rem; color: var(--muted-foreground); }
+.docs-prose p:not(.docs-demo-preview *) { margin: 0.9rem 0; }
+.docs-prose ul:not(.docs-demo-preview *) { list-style: disc; padding-left: 1.5rem; margin: 0.9rem 0; }
+.docs-prose ol:not(.docs-demo-preview *) { list-style: decimal; padding-left: 1.5rem; margin: 0.9rem 0; }
+.docs-prose li:not(.docs-demo-preview *) { margin: 0.3rem 0; }
+.docs-prose li:not(.docs-demo-preview *)::marker { color: var(--muted-foreground); }
+.docs-prose a:not(.docs-demo-preview *) { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.docs-prose a:hover:not(.docs-demo-preview *) { text-decoration-thickness: 2px; }
+.docs-prose hr:not(.docs-demo-preview *) { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+.docs-prose blockquote:not(.docs-demo-preview *) { border-left: 3px solid var(--border); padding: 0.1rem 1rem; margin: 1rem 0; color: var(--muted-foreground); }
+.docs-prose :not(pre) > code:not(.docs-demo-preview *) { background: var(--muted); border: 1px solid color-mix(in oklab, var(--border) 60%, transparent); border-radius: 0.35rem; padding: 0.1rem 0.35rem; font-size: 0.875em; }
+.docs-eyebrow { margin: 0 0 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--primary); }
+.docs-prose :is(h2, h3):not(.docs-demo-preview *) { scroll-margin-top: 5rem; }
+.docs-prose a.docs-pager:not(.docs-demo-preview *) { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--foreground); text-decoration: none; transition: border-color 0.15s, background-color 0.15s; }
+.docs-prose a.docs-pager:hover:not(.docs-demo-preview *) { border-color: color-mix(in oklab, var(--primary) 60%, var(--border)); background: var(--accent); }
+
+.docs-prose .docs-table:not(.docs-demo-preview *) { overflow-x: auto; margin: 1.25rem 0; border: 1px solid var(--border); border-radius: var(--radius); }
+.docs-prose table:not(.docs-demo-preview *) { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.docs-prose th:not(.docs-demo-preview *), .docs-prose td:not(.docs-demo-preview *) { text-align: left; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.docs-prose tr:last-child td:not(.docs-demo-preview *) { border-bottom: 0; }
+.docs-prose th:not(.docs-demo-preview *) { background: var(--muted); font-weight: 600; }
+
+/* Code blocks with a copy button. */
+.docs-code-wrap { position: relative; margin: 1.1rem 0; }
+pre.docs-code { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.6; margin: 0; tab-size: 2; }
+.docs-copy { position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; border: 1px solid var(--border); border-radius: 0.4rem; background: var(--background); color: var(--muted-foreground); font-size: 0.72rem; line-height: 1; padding: 0.35rem 0.55rem; opacity: 0; transition: opacity 0.15s, color 0.15s; cursor: pointer; }
+.docs-code-wrap:hover .docs-copy, .docs-copy:focus-visible, .docs-copy[data-copied] { opacity: 1; }
+.docs-copy:hover { color: var(--foreground); }
+.docs-copy[data-copied] { color: var(--primary); }
+@media (hover: none) { .docs-copy { opacity: 1; } }
+
+/* Demo frames with Preview / Code tabs. */
+.docs-demo { margin: 1.25rem 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--card); box-shadow: 0 1px 2px rgb(0 0 0 / 0.05); }
+.docs-demo-tabs { display: flex; gap: 0.25rem; padding: 0.35rem 0.5rem 0; border-bottom: 1px solid var(--border); background: var(--muted); }
+.docs-demo-tabs button { padding: 0.4rem 0.8rem; font-size: 0.8rem; font-weight: 500; color: var(--muted-foreground); border: 1px solid transparent; border-bottom: 0; border-radius: 0.45rem 0.45rem 0 0; margin-bottom: -1px; cursor: pointer; }
+.docs-demo-tabs button:hover { color: var(--foreground); }
+.docs-demo-tabs button[aria-selected='true'] { color: var(--foreground); background: var(--card); border-color: var(--border); }
+.docs-demo-preview { padding: 1.5rem; background: var(--background); overflow-x: auto; }
+.docs-demo-code .docs-code-wrap { margin: 0; }
+.docs-demo-code pre.docs-code { margin: 0; border: 0; border-radius: 0; }
+
+.docs-callout { margin: 1.25rem 0; padding: 0.8rem 1rem; border: 1px solid color-mix(in oklab, var(--c) 45%, var(--border)); border-left-width: 4px; border-radius: var(--radius); background: color-mix(in oklab, var(--c) 10%, var(--background)); }
+.docs-callout > :last-child { margin-bottom: 0; }
+.docs-callout p { margin: 0.4rem 0; }
+.docs-callout-title { margin: 0 0 0.25rem !important; font-size: 0.875rem; font-weight: 600; color: var(--c); }
+.docs-callout-note { --c: var(--callout-note); }
+.docs-callout-tip { --c: var(--callout-tip); }
+.docs-callout-warning { --c: var(--callout-warning); }
+.docs-callout-warning .docs-callout-title { color: color-mix(in oklab, var(--c) 45%, var(--foreground)); }
+
+.docs-code .token.tag, .docs-code .token.keyword { color: var(--primary); }
+.docs-code .token.attr-name { color: var(--chart-5); }
+.docs-code .token.attr-value, .docs-code .token.string { color: var(--chart-2); }
+.docs-code .token.comment { color: var(--muted-foreground); font-style: italic; }
+.docs-code .token.punctuation { color: var(--muted-foreground); }
+.dark .docs-code .token.attr-name { color: var(--chart-3); }
+.dark .docs-code .token.attr-value, .dark .docs-code .token.string { color: var(--chart-4); }
+
+/* Home page. */
+.home-hero { border-bottom: 1px solid var(--border); background: var(--background); }
+.home-title { margin-top: 1.5rem; font-size: clamp(2.5rem, 5.6vw, 4.25rem); line-height: 1.04; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+.home-intro-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--muted-foreground); transition: color 0.15s; }
+.home-intro-link:hover { color: var(--foreground); }
+.home-live-dot { width: 0.5rem; height: 0.5rem; flex: none; border-radius: 999px; background: var(--callout-tip); }
+.home-h2 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.home-lead { margin-top: 1rem; max-width: 44rem; font-size: 1.075rem; line-height: 1.7; color: var(--muted-foreground); text-wrap: pretty; }
+.home-code { padding: 0.08rem 0.35rem; border: 1px solid color-mix(in oklab, var(--border) 60%, transparent); border-radius: 0.3rem; background: var(--muted); color: var(--foreground); font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.85em; }
+.home-band { border-block: 1px solid var(--border); background: color-mix(in oklab, var(--muted) 45%, var(--background)); }
+.home-card { display: block; padding: 1.5rem; border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); background: var(--card); color: var(--card-foreground); }
+.home-link { transition: border-color 0.15s; }
+.home-link:hover { border-color: color-mix(in oklab, var(--primary) 60%, var(--border)); }
+.home-arrow-link { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 500; color: var(--primary); }
+.home-arrow-link ng-icon { transition: transform 0.15s; }
+.home-arrow-link:hover ng-icon, .group:hover .home-arrow-link ng-icon { transform: translateX(3px); }
+
+/* Hero sample: a window with the live card above its source. */
+.home-window { margin: 0; overflow: hidden; border: 1px solid var(--border); border-radius: calc(var(--radius) + 8px); background: var(--card); box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 24px 48px -24px rgb(0 0 0 / 0.3); }
+.home-window-bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--border); background: var(--muted); }
+.home-window-dots { display: inline-flex; gap: 0.35rem; }
+.home-window-dots span { width: 0.65rem; height: 0.65rem; border-radius: 999px; background: color-mix(in oklab, var(--foreground) 18%, transparent); }
+.home-live { margin-left: auto; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--primary); }
+.home-window-preview { padding: 2rem 1.25rem; background: var(--background); }
+.home-window pre.docs-code { max-height: 24rem; font-size: 0.8rem; border: 0; border-top: 1px solid var(--border); border-radius: 0; }
+
+/* How it works: one template forks into two targets. */
+.home-flow-source { display: flex; align-items: flex-start; gap: 1rem; max-width: 34rem; margin: 0 auto 1rem; padding: 1.25rem 1.5rem; border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); background: var(--card); }
+.home-flow-fork { display: none; width: 100%; height: 3.5rem; fill: none; stroke: color-mix(in oklab, var(--foreground) 25%, transparent); stroke-width: 1.5; stroke-dasharray: 5 5; }
+@media (min-width: 40rem) { .home-flow-source { margin-bottom: 0; } .home-flow-fork { display: block; } }
+.home-flow-icon { display: inline-flex; flex: none; color: var(--muted-foreground); }
+/* Beside the source card's first line of text. */
+.home-flow-source .home-flow-icon { padding-top: 0.125rem; }
+.home-tag { padding: 0.125rem 0.5rem; border: 1px solid var(--border); border-radius: 0.375rem; font-size: 0.72rem; font-weight: 500; color: var(--muted-foreground); }
+
+/* Examples showcase. */
+.home-showcase-tabs { display: flex; gap: 0.5rem; margin-inline: -0.25rem; padding: 0.25rem 0.25rem 0.75rem; overflow-x: auto; }
+.home-showcase-tab { display: inline-flex; flex: none; align-items: center; gap: 0.5rem; padding: 0.5rem 0.875rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--card); color: var(--muted-foreground); font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
+.home-showcase-tab:hover { border-color: color-mix(in oklab, var(--primary) 50%, var(--border)); color: var(--foreground); }
+.home-showcase-tab[aria-selected='true'] { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+.home-showcase-icon { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; color: #ffffff; }
+.home-segmented { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--border); border-radius: 0.65rem; background: var(--muted); }
+.home-segmented button { padding: 0.35rem 0.9rem; border-radius: 0.45rem; color: var(--muted-foreground); font-size: 0.82rem; font-weight: 500; cursor: pointer; }
+.home-segmented button:hover { color: var(--foreground); }
+.home-segmented button[aria-pressed='true'] { background: var(--card); color: var(--foreground); box-shadow: 0 1px 2px rgb(0 0 0 / 0.1); }
+.home-phone { width: min(100%, 24rem); height: 46rem; padding: 0.6rem; border-radius: 3rem; background: #101524; box-shadow: 0 0 0 1px color-mix(in oklab, var(--border) 80%, transparent), 0 32px 64px -32px rgb(0 0 0 / 0.35); }
+.home-phone-screen { height: 100%; overflow-y: auto; border-radius: 2.45rem; scrollbar-width: none; }
+.home-phone-screen::-webkit-scrollbar { display: none; }
+pre.home-showcase-code { width: 100%; max-width: 48rem; height: 46rem; overflow: auto; font-size: 0.8rem; }
+.home-showcase-placeholder { display: flex; justify-content: center; }
+.home-showcase-placeholder .home-phone { background: var(--muted); box-shadow: 0 0 0 1px var(--border); }
+.home-store-link { display: flex; align-items: center; gap: 0.7rem; padding: 0.5rem 0.9rem; border: 1px solid var(--foreground); border-radius: 0.65rem; background: var(--foreground); color: var(--background); transition: opacity 0.15s; }
+a.home-store-link:hover { opacity: 0.85; }
+.home-store-link[aria-disabled='true'] { border-style: dashed; border-color: var(--border); background: var(--card); color: var(--muted-foreground); }
+.home-store-link .home-tag { margin-left: auto; white-space: nowrap; }
+.home-store-text { display: flex; flex-direction: column; font-size: 0.95rem; font-weight: 600; line-height: 1.2; }
+.home-store-caption { font-size: 0.68rem; font-weight: 500; }
+
+/* Platform status. */
+.home-status { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 2rem; height: 2rem; border: 1px dashed var(--border); border-radius: 999px; color: var(--muted-foreground); }
+.home-status-done { border: 0; background: color-mix(in oklab, var(--primary) 14%, var(--card)); color: var(--primary); }
+/* Themed scrollbars. Thumb/track come from the Meridian slate/cobalt tokens; thumb is >= 3:1 against background, card, sidebar, muted and popover (see tools/contrast.mjs).
+   `scrollbar-color` inherits, so it also reaches scrollers inside the polyfills' shadow roots; their `scrollbar-width` is set in the polyfill styles. */
+:root { --scrollbar-thumb: #687696; --scrollbar-thumb-hover: var(--primary); --scrollbar-track: transparent; --scrollbar-size: 0.6rem; }
+.dark { --scrollbar-thumb: var(--input); }
+@layer base {
+  html, .scrollbar-themed, :where(*) { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); }
+}
+@layer utilities {
+  /* Opt in explicitly (e.g. third-party content) or out with .scrollbar-auto. */
+  .scrollbar-themed { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); }
+  .scrollbar-auto { scrollbar-width: auto; }
+}
+/* WebKit fallback for engines without the standard properties (Chrome/Edge < 121, older Safari). */
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); background: var(--scrollbar-track); }
+  *::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+  *::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+  *::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); background-clip: padding-box; }
+  *::-webkit-scrollbar-corner { background: transparent; }
+}
+/* Let the platform draw high-contrast scrollbars. */
+@media (forced-colors: active) {
+  html, .scrollbar-themed, :where(*) { scrollbar-color: auto; scrollbar-width: auto; }
+  *::-webkit-scrollbar, *::-webkit-scrollbar-thumb, *::-webkit-scrollbar-track { all: revert; }
+}

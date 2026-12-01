@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Meridian">
+  <rect x="8" y="8" width="104" height="104" rx="28" fill="#2b44d8" />
+  <circle cx="60" cy="60" r="34" fill="none" stroke="#ffffff" stroke-width="6.5" />
+  <ellipse cx="60" cy="60" rx="16" ry="34" fill="none" stroke="#dce4ff" stroke-width="5.5" />
+  <line x1="26" y1="60" x2="94" y2="60" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+  <circle cx="60" cy="60" r="7.5" fill="#e05a2b" stroke="#ffffff" stroke-width="3" />
+</svg>

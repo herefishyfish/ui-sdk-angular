@@ -1,0 +1,112 @@
+diff --git a/common.js b/common.js
+index 0000000..1111111 100644
+--- a/common.js
++++ b/common.js
+@@ -24,7 +24,7 @@
+ import { TextNode } from './text-node';
+ import { compile } from './pseudo';
+ import { frameworkRegistry } from './framework-registry';
+-import { reconcileTextRuns } from './text-runs';
++import { displayText, reconcileTextRuns } from './text-runs';
+ function hasPseudoClasses(child) {
+     return child?.cssPseudoClasses instanceof Set;
+ }
+@@ -2002,7 +2002,7 @@ export class ViewBase extends CustomLayoutView {
+     // -- Unified text node update (cross-platform) --
+     _updateTextNode(node, operation = null) {
+         this._invalidateAttachCursor();
+-        const text = String(node.text ?? node.data ?? '');
++        const text = displayText(node);
+         const textNode = this._createOrUpdateNativeTextNode(node, text);
+         if (!operation)
+             return;
+diff --git a/input/index.android.js b/input/index.android.js
+index 47b6d79..d2b5583 100644
+--- a/input/index.android.js
++++ b/input/index.android.js
+@@ -108,7 +108,7 @@ let Input = class Input extends InputElementBase {
+     }
+     [placeholderProperty.setNative](value) {
+         if (this._view) {
+-            this._view.setPlaceholder(value);
++            this._view.setPlaceholder(value ?? '');
+         }
+     }
+     // Core's placeholder-color (also what ::placeholder { color } compiles to), as on TextField.
+diff --git a/properties.js b/properties.js
+index 18b7d1c..32fadfb 100644
+--- a/properties.js
++++ b/properties.js
+@@ -128,6 +128,7 @@ export const displayProperty = new CssProperty({
+             case 'inline-block':
+             case 'inline-flex':
+             case 'inline-grid':
++            case 'contents':
+                 return value;
+             // The legacy boxes `line-clamp` utilities ask for.
+             case '-webkit-box':
+diff --git a/style.js b/style.js
+index 8140c2f..0944af8 100644
+--- a/style.js
++++ b/style.js
+@@ -2926,6 +2926,11 @@ export class Style {
+                 display = 2;
+                 displayMode = 2;
+                 break;
++            case 'contents':
++                // No contents box in the layout engine; a flex box sized to its children stands in for the
++                // single-child wrappers that use it.
++                display = 1;
++                break;
+         }
+         if (display != -1) {
+             this.prepareMut();
+diff --git a/text-runs.js b/text-runs.js
+index 4f88da2..36de5b7 100644
+--- a/text-runs.js
++++ b/text-runs.js
+@@ -15,8 +15,30 @@ export function hasTextRun(children, node) {
+  * list. `classify` maps each framework node to its kind: `text` (a run),
+  * `break` (a `<br>` run), `element` (a slot with no run) or `none` (no slot).
+  */
++/**
++ * The text a run renders. As with CSS `white-space: normal`, whitespace that starts the container's first box or
++ * ends its last box collapses away, so `<p>\n  Some text\n</p>` does not render a leading space.
++ */
++export const collapsedText = new WeakMap();
++export function displayText(node) {
++    return collapsedText.get(node) ?? String(node.text ?? node.data ?? '');
++}
+ export function reconcileTextRuns(context, nodes, classify) {
+-    const textOf = (n) => String(n.text ?? n.data ?? '');
++    const rawTextOf = (n) => String(n.text ?? n.data ?? '');
++    const boxes = nodes.map((n) => {
++        const kind = classify(n);
++        return kind === 'element' || kind === 'break' || (kind === 'text' && rawTextOf(n).trim() !== '');
++    });
++    const firstBox = boxes.indexOf(true);
++    const lastBox = boxes.lastIndexOf(true);
++    nodes.forEach((n, i) => {
++        if (classify(n) !== 'text') return;
++        let text = rawTextOf(n);
++        if (i <= firstBox) text = text.replace(/^\s+/, '');
++        if (i >= lastBox) text = text.replace(/\s+$/, '');
++        collapsedText.set(n, text);
++    });
++    const textOf = displayText;
+     // A `<br>` that the host already inserted as a `Br` placeholder element
+     // (Vue/Angular metas do) is a slot of its own; only synthesise a break run
+     // for a framework node MasonKit has no child for.
+diff --git a/textarea/index.android.js b/textarea/index.android.js
+index 1682ffc..e88c9c0 100644
+--- a/textarea/index.android.js
++++ b/textarea/index.android.js
+@@ -21,7 +21,7 @@ let TextArea = class TextArea extends TextAreaBase {
+     }
+     [placeholderProperty.setNative](value) {
+         if (this._view) {
+-            this._view.setPlaceholder(value);
++            this._view.setPlaceholder(value ?? '');
+         }
+     }
+     [rowsProperty.setNative](value) {

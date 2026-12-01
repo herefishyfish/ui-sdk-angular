@@ -1,0 +1,31 @@
+<!-- The Meridian mark (docs/brand/meridian-logo.svg) for the splash screen; colours follow day/night. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Outer meridian ring -->
+    <path
+        android:pathData="M60,26 A34,34 0 1,0 60,94 A34,34 0 1,0 60,26 Z"
+        android:strokeColor="@color/meridian_primary"
+        android:strokeWidth="6.5"
+        android:fillColor="#00000000" />
+    <!-- Longitude meridian ellipse -->
+    <path
+        android:pathData="M60,26 A16,34 0 1,0 60,94 A16,34 0 1,0 60,26 Z"
+        android:strokeColor="@color/meridian_arc"
+        android:strokeWidth="5.5"
+        android:fillColor="#00000000" />
+    <!-- Equator axis -->
+    <path
+        android:pathData="M26,60 L94,60"
+        android:strokeColor="@color/meridian_primary"
+        android:strokeWidth="6"
+        android:strokeLineCap="round" />
+    <!-- Focal compass node -->
+    <path
+        android:pathData="M60,52.5 A7.5,7.5 0 1,0 60,67.5 A7.5,7.5 0 1,0 60,52.5 Z"
+        android:fillColor="@color/meridian_spark"
+        android:strokeColor="@color/ns_background"
+        android:strokeWidth="3" />
+</vector>

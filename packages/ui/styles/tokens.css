@@ -1,0 +1,77 @@
+/*
+ * Shared colour tokens for web, native and ui — Meridian palette.
+ * Plain hex only (NativeScript CSS has no oklch).
+ * Light mode: cool alabaster, deep slate ink, royal cobalt primary.
+ * Dark mode: midnight slate indigo, crisp ice text, luminous periwinkle primary.
+ * Web toggles `.dark` on <html>; NativeScript sets `.ns-dark` on the root view.
+ */
+:root,
+.ns-light {
+  --radius: 0.625rem;
+  --background: #f6f7fb; /* cool alabaster */
+  --foreground: #111827; /* deep slate ink */
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+  --primary: #2b44d8; /* royal cobalt */
+  --primary-foreground: #ffffff;
+  --secondary: #e8ecf7; /* mist indigo */
+  --secondary-foreground: #111827;
+  --muted: #e8ecf7;
+  --muted-foreground: #475569; /* slate 600 */
+  --accent: #dce4ff; /* luminous periwinkle tint */
+  --accent-foreground: #162368; /* deep cobalt ink */
+  --destructive: #c82838; /* crisp crimson */
+  --border: #c4cee3;
+  --input: #687696; /* >= 3:1 against light surfaces */
+  --ring: #2b44d8;
+  --chart-1: #2b44d8; /* royal cobalt */
+  --chart-2: #b53816; /* burnt vermilion (AA on white and muted) */
+  --chart-3: #0b7a64; /* deep emerald (AA on white) */
+  --chart-4: #6d28d9; /* royal violet (AA on white) */
+  --chart-5: #9a5504; /* warm ochre (AA on white) */
+  --sidebar: #eef1f9;
+  --sidebar-foreground: #111827;
+  --sidebar-primary: #2b44d8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #dce4ff;
+  --sidebar-accent-foreground: #162368;
+  --sidebar-border: #c4cee3;
+  --sidebar-ring: #2b44d8;
+}
+
+.dark,
+.ns-dark {
+  --background: #0d111d; /* midnight indigo-slate */
+  --foreground: #eef2ff; /* crisp ice-white */
+  --card: #141a2b;
+  --card-foreground: #eef2ff;
+  --popover: #141a2b;
+  --popover-foreground: #eef2ff;
+  --primary: #829cff; /* luminous periwinkle cobalt */
+  --primary-foreground: #0b1024;
+  --secondary: #1f2740; /* deep slate indigo */
+  --secondary-foreground: #eef2ff;
+  --muted: #1f2740;
+  --muted-foreground: #9aa7c7; /* cool mist */
+  --accent: #25325c;
+  --accent-foreground: #eef2ff;
+  --destructive: #f46b78; /* soft coral crimson */
+  --border: #28324d;
+  --input: #6c7ea8; /* >= 3:1 against dark surfaces */
+  --ring: #829cff;
+  --chart-1: #829cff;
+  --chart-2: #ff8b60;
+  --chart-3: #34d399;
+  --chart-4: #b794f4;
+  --chart-5: #fbbf24;
+  --sidebar: #101524;
+  --sidebar-foreground: #eef2ff;
+  --sidebar-primary: #829cff;
+  --sidebar-primary-foreground: #0b1024;
+  --sidebar-accent: #25325c;
+  --sidebar-accent-foreground: #eef2ff;
+  --sidebar-border: #28324d;
+  --sidebar-ring: #829cff;
+}

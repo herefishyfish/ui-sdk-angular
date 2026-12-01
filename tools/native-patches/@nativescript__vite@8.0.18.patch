@@ -1,0 +1,94 @@
+diff --git a/hmr/server/core-bundle.js b/hmr/server/core-bundle.js
+index 993097b..aeb436e 100644
+--- a/hmr/server/core-bundle.js
++++ b/hmr/server/core-bundle.js
+@@ -490,6 +490,8 @@ export async function generateCoreBundle(options) {
+         platform: 'neutral',
+         format: 'esm',
+         bundle: true,
++        // Bundling renames colliding classes (TextNode -> TextNode$1); NativeScript and its plugins key off class names.
++        keepNames: true,
+         target: 'es2019',
+         // Keep every module body — core relies on registration side effects
+         // (CssAnimationProperty.register, global.registerModule, …).
+diff --git a/hmr/server/deps-bundle.js b/hmr/server/deps-bundle.js
+index 8f2fa15..d6d4fca 100644
+--- a/hmr/server/deps-bundle.js
++++ b/hmr/server/deps-bundle.js
+@@ -712,6 +712,8 @@ export async function generateDepsBundle(options) {
+         platform: 'neutral',
+         format: 'esm',
+         bundle: true,
++        // Bundling renames colliding classes (TextNode -> TextNode$1); NativeScript and its plugins key off class names.
++        keepNames: true,
+         target: 'es2019',
+         // Keep every module body — dep packages rely on registration side
+         // effects the same way core does.
+@@ -870,7 +872,8 @@ export function collectDepsModuleExportInfo(absPath, platform, seen = new Set())
+     catch {
+         return { names: null, hasDefault: false };
+     }
+-    if (!ESM_SYNTAX_RE.test(code))
++    // Minified ESM (clsx.mjs: `...}export function clsx`) has no line-leading export; .mjs is ESM by definition.
++    if (!absPath.endsWith('.mjs') && !ESM_SYNTAX_RE.test(code))
+         return collectCjsExportInfo(code);
+     const names = new Set(extractDirectExportedNames(code));
+     let match;
+diff --git a/hmr/server/websocket-module-specifiers.js b/hmr/server/websocket-module-specifiers.js
+index 74f50a7..fd23e88 100644
+--- a/hmr/server/websocket-module-specifiers.js
++++ b/hmr/server/websocket-module-specifiers.js
+@@ -387,7 +387,7 @@ export function resolveCandidateFilePath(candidate, projectRoot, workspaceRoot)
+         const resolvedRoot = path.resolve(root);
+         let absPath = null;
+         if (cleaned.startsWith('/@fs/')) {
+-            absPath = cleaned.slice('/@fs'.length);
++            absPath = cleaned.slice('/@fs'.length).replace(/^\/([A-Za-z]:)/, '$1');
+         }
+         else if (cleaned.includes('/node_modules/')) {
+             absPath = path.resolve(resolvedRoot, `.${cleaned}`);
+@@ -465,9 +465,12 @@ export function rewriteFsAbsoluteToNsM(spec, projectRoot, workspaceRoot) {
+     // /@fs/<abs-path> — strip the prefix to recover the absolute path.
+     // On posix this is "/Users/...". On Windows Vite emits "/@fs/C:/..."
+     // where the path retains its drive letter.
+-    const absPath = cleanSpec.slice('/@fs'.length);
++    let absPath = cleanSpec.slice('/@fs'.length);
+     if (!absPath.startsWith('/'))
+         return null;
++    // Drop the slash before a Windows drive letter so "/D:/..." matches the resolved roots ("D:/...").
++    if (/^\/[A-Za-z]:\//.test(absPath))
++        absPath = absPath.slice(1);
+     const toPosix = (value) => value.replace(/\\/g, '/');
+     const stripTrailing = (value) => value.replace(/\/+$/, '');
+     const projectRootPosix = stripTrailing(toPosix(path.resolve(projectRoot)));
+@@ -548,7 +551,7 @@ export function filterExistingNodeModulesTransformCandidates(spec, candidates, p
+             if (realResolved !== resolved) {
+                 const realIsInsideNodeModules = realResolved.split(path.sep).includes('node_modules');
+                 if (!realIsInsideNodeModules) {
+-                    mapped = `/@fs${realResolved.replace(/\\/g, '/')}${querySuffix}`;
++                    mapped = `/@fs/${realResolved.replace(/\\/g, '/').replace(/^\//, '')}${querySuffix}`;
+                 }
+             }
+         }
+@@ -571,7 +574,7 @@ export function filterExistingNodeModulesTransformCandidates(spec, candidates, p
+                     // Rewrite the URL to its fs-anchored form so Vite reads it directly
+                     // instead of bouncing through bare-specifier resolution that the
+                     // hoisted package's `exports` field may refuse.
+-                    mapped = `/@fs${resolved.replace(/\\/g, '/')}${querySuffix}`;
++                    mapped = `/@fs/${resolved.replace(/\\/g, '/').replace(/^\//, '')}${querySuffix}`;
+                 }
+             }
+         }
+diff --git a/hmr/shared/vendor/manifest.js b/hmr/shared/vendor/manifest.js
+index 54ba11e..5580039 100644
+--- a/hmr/shared/vendor/manifest.js
++++ b/hmr/shared/vendor/manifest.js
+@@ -313,6 +313,8 @@ async function generateVendorBundle(options) {
+         platform: 'neutral',
+         format: 'esm',
+         bundle: true,
++        // Bundling renames colliding classes (TextNode -> TextNode$1); NativeScript and its plugins key off class names.
++        keepNames: true,
+         target: 'es2019',
+         treeShaking: false,
+         sourcemap: false,

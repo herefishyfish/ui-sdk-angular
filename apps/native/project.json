@@ -1,0 +1,39 @@
+{
+  "name": "native",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/native/src",
+  "targets": {
+    "typecheck": { "command": "tsc -p tsconfig.json --noEmit", "options": { "cwd": "apps/native" } },
+    "android": {
+      "command": "ns run android --no-hmr --gradleArgs=-Pabis=arm64-v8a,x86_64",
+      "options": {
+        "cwd": "apps/native"
+      }
+    },
+    "ios": {
+      "command": "ns run ios --no-hmr",
+      "options": {
+        "cwd": "apps/native"
+      }
+    },
+    "debug-android": {
+      "command": "ns debug android --no-hmr --gradleArgs=-Pabis=arm64-v8a,x86_64",
+      "options": {
+        "cwd": "apps/native"
+      }
+    },
+    "build-android": {
+      "command": "ns build android --gradleArgs=-Pabis=arm64-v8a,x86_64",
+      "options": {
+        "cwd": "apps/native"
+      }
+    },
+    "clean": {
+      "command": "ns clean",
+      "options": {
+        "cwd": "apps/native"
+      }
+    }
+  }
+}

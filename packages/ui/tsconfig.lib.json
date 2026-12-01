@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "preserve",
+    "strict": true,
+    "types": [],
+    "emitDecoratorMetadata": false,
+    "noImplicitOverride": false,
+    "lib": ["ESNext", "dom", "dom.iterable"]
+  },
+  "angularCompilerOptions": { "strictTemplates": true },
+  "include": ["src/**/*.ts"],
+  "exclude": ["**/*.spec.ts", "src/test-setup.ts", "native/**"]
+}

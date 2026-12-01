@@ -1,0 +1,82 @@
+/* NativeScript overrides for UI SDK rules that have no native CSS equivalent. */
+
+button {
+  text-align: center;
+}
+
+@layer components {
+  /* MasonKit drops flex centering and left padding on inline-flex boxes inside block parents. */
+  [data-slot='button'],
+  [data-slot='toggle'] {
+    display: flex;
+    width: fit-content;
+  }
+
+  [data-slot='calendar'] {
+    display: flex;
+    width: 100%;
+  }
+
+  [data-slot='calendar'] h2 {
+    border-bottom-width: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 16;
+  }
+
+  [data-slot='calendar'] table {
+    width: 100%;
+  }
+
+  [data-slot='calendar'] th,
+  [data-slot='calendar'] td {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36;
+    border-radius: 6;
+    font-size: 13;
+  }
+
+  [data-slot='calendar'] th {
+    color: var(--muted-foreground);
+    font-weight: 500;
+    height: 28;
+  }
+
+  [data-slot='calendar-day'][data-outside] {
+    opacity: 0.4;
+  }
+}
+
+/* Transforms take no percentages on NativeScript; flex-end places a checked switch thumb. */
+[data-slot='switch'][data-checked] {
+  justify-content: flex-end;
+}
+
+/* MasonKit has no table layout; flex rows distribute cells evenly for both Table and Calendar. */
+table tr {
+  display: flex;
+  flex-direction: row;
+}
+
+table td,
+table th {
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0;
+  min-width: 0;
+}
+
+/* Tailwind shadow layers use @property which NativeScript drops; give them empty defaults. */
+* {
+  --tw-shadow: 0 0 #0000;
+  --tw-inset-shadow: 0 0 #0000;
+  --tw-inset-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+}
+
+[data-slot='progress'] {
+  display: flex;
+}
